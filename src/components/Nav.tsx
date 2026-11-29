@@ -477,12 +477,12 @@ function Nav() {
         ">
           <h1
             onClick={scrollToTop}
-            className="text-white font-semibold text-sm shrink-0 roboto-uniquifier cursor-pointer select-none"
+            className="text-white font-semibold text-sm shrink-0 cursor-pointer select-none"
           >
             JHalili
           </h1>
 
-          <ul className="hidden md:flex gap-7 inter-uniquifier text-sm items-center">
+          <ul className="hidden md:flex gap-7 text-sm items-center">
             {navLinks.map(({ label, id }) => (
               <li
                 key={id}
@@ -536,7 +536,7 @@ function Nav() {
         `}>
           <ul className="
             bg-[#333333]/40 backdrop-blur-md border border-white/10 shadow-lg
-            rounded-2xl px-5 py-4 flex flex-col gap-4 text-sm inter-uniquifier
+            rounded-2xl px-5 py-4 flex flex-col gap-4 text-sm
           ">
             {navLinks.map(({ label, id }) => (
               <li
