@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import MagazineScene from "../components/MagazineScene";
 import NoiseOverlay from "../components/NoiseOverlay";
 
@@ -13,10 +13,46 @@ function useMounted() {
 
 export default function LandingPage() {
   const mounted = useMounted();
+  const contentRef = useRef<HTMLDivElement>(null);
+  const scrimRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let rafId = 0;
+
+    const updateScrollEffects = () => {
+      const vh = window.innerHeight || 1;
+      const progress = Math.min(Math.max(window.scrollY / vh, 0), 1);
+
+      if (contentRef.current) {
+        const scale = 1 - progress * 0.06;
+        const translateY = progress * 36;
+        const opacity = 1 - progress * 0.65;
+        contentRef.current.style.transform = `translate3d(0, ${translateY}px, 0) scale(${scale})`;
+        contentRef.current.style.opacity = `${opacity}`;
+      }
+
+      if (scrimRef.current) {
+        scrimRef.current.style.opacity = `${progress * 0.45}`;
+      }
+    };
+
+    const onScroll = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateScrollEffects);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    updateScrollEffects();
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
 
   return (
     <div
-      className="relative min-h-screen flex flex-col justify-center text-white font-sans overflow-hidden select-none"
+      className="relative h-full min-h-full w-full flex flex-col justify-center text-white font-sans overflow-hidden select-none"
       style={{
         background: `
           radial-gradient(circle at 78% 38%, #ff1a6c 0%, rgba(255,26,108,0) 55%),
@@ -31,9 +67,19 @@ export default function LandingPage() {
       {/* ── NOISE / FILM GRAIN TEXTURE ── */}
       <NoiseOverlay />
 
+      {/* ── DEPTH SCRIM AS SECOND PAGE RISES OVER HERO ── */}
+      <div
+        ref={scrimRef}
+        className="absolute inset-0 bg-black pointer-events-none z-[5] opacity-0"
+        aria-hidden="true"
+      />
+
       {/* ── HERO MAIN: LEFT ALIGNED MAGAZINE EDITORIAL ── */}
       <main className="flex-1 flex flex-col justify-center px-6 sm:px-12 lg:px-20 py-20 sm:py-28 relative z-10 pointer-events-auto">
-        <div className="w-full max-w-4xl flex flex-col items-start gap-4 sm:gap-6 text-left">
+        <div
+          ref={contentRef}
+          className="w-full max-w-4xl flex flex-col items-start gap-4 sm:gap-6 text-left will-change-transform"
+        >
           {/* Giant Wordmark: FRONT-END DEVELOPER */}
           <h1
             className="font-syne font-[800] leading-[0.9] sm:leading-[0.88] tracking-[-0.03em] text-white text-left select-none text-[clamp(1.85rem,8.2vw,3.4rem)] sm:text-[clamp(3.2rem,7.2vw,7.2rem)] drop-shadow-[0_8px_30px_rgba(0,0,0,0.35)]"

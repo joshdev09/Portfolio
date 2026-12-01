@@ -15,15 +15,19 @@ import Footer from './components/Footer'
 function Home() {
   return (
     <>
-      <LandingPage />
-      <div id="about">          <About />          </div>
-      <div id="experience">     <Experience />     </div>
-      <div id="projects">       <Projects />       </div>
-      <div id="stacks">         <Stacks />         </div>
-      <div id="certifications"> <Certifications /> </div>
-      <div id="blog">           <Blog />           </div>
-      <div id="recommendations">           <Recommendations />           </div>
-      <div id="footer">           <Footer />           </div>
+      <div className="sticky top-0 z-0 h-[100dvh] w-full overflow-hidden">
+        <LandingPage />
+      </div>
+      <div id="about" className="relative z-10 shadow-[0_-24px_64px_rgba(0,0,0,0.55)]">
+        <About />
+      </div>
+      <div id="experience" className="relative z-10">     <Experience />     </div>
+      <div id="projects" className="relative z-10">       <Projects />       </div>
+      <div id="stacks" className="relative z-10">         <Stacks />         </div>
+      <div id="certifications" className="relative z-10"> <Certifications /> </div>
+      <div id="blog" className="relative z-10">           <Blog />           </div>
+      <div id="recommendations" className="relative z-10">           <Recommendations />           </div>
+      <div id="footer" className="relative z-10">           <Footer />           </div>
     </>
   )
 }

@@ -86,8 +86,8 @@ function StarRating({ score, size = 20, max = 5 }: { score: number; size?: numbe
           <svg key={i} width={size} height={size} viewBox="0 0 24 24" fill="none" style={{ display: "block" }}>
             <defs>
               <linearGradient id={gradId} x1="0" x2="1" y1="0" y2="0">
-                <stop offset={`${fill * 100}%`} stopColor="#22c55e" />
-                <stop offset={`${fill * 100}%`} stopColor="#e5e7eb" />
+                <stop offset={`${fill * 100}%`} stopColor="#d30048" />
+                <stop offset={`${fill * 100}%`} stopColor="#eae2df" />
               </linearGradient>
             </defs>
             <path
@@ -106,12 +106,12 @@ function TraitBar({ label, score, animate }: { label: string; score: number; ani
   return (
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "7px" }}>
-        <span style={{ fontSize: "13px", color: "#4b5563", fontWeight: 500 }}>{label}</span>
+        <span style={{ fontSize: "13px", color: "#4f3f45", fontWeight: 500 }}>{label}</span>
         <span
           style={{
             fontSize: "13px",
             fontWeight: 700,
-            color: "#333",
+            color: "#140b0e",
             opacity: animate ? 1 : 0,
             transition: "opacity 0.4s ease 0.6s",
           }}
@@ -119,12 +119,12 @@ function TraitBar({ label, score, animate }: { label: string; score: number; ani
           {score.toFixed(1)}
         </span>
       </div>
-      <div style={{ height: "5px", background: "#e5e7eb", borderRadius: "999px", overflow: "hidden" }}>
+      <div style={{ height: "5px", background: "#eadfe3", borderRadius: "999px", overflow: "hidden" }}>
         <div
           style={{
             height: "100%",
             width: animate ? `${(score / 5) * 100}%` : "0%",
-            background: "linear-gradient(90deg, #22c55e, #16a34a)",
+            background: "linear-gradient(90deg, #ff1a6c, #c80042)",
             borderRadius: "999px",
             transition: "width 1s cubic-bezier(0.22,1,0.36,1) 0.4s",
           }}
@@ -151,15 +151,15 @@ function ReviewCard({ rec, index, visible }: { rec: Recommendation; index: numbe
       onMouseLeave={() => setHovered(false)}
       style={{
         background: "#fff",
-        border: `1px solid ${hovered ? "#d1fae5" : "#f0f0f0"}`,
+        border: `1px solid ${hovered ? "#f0b6c9" : "#eae2df"}`,
         borderRadius: "16px",
         padding: "20px 20px 16px",
         display: "flex",
         flexDirection: "column",
         gap: "14px",
         boxShadow: hovered
-          ? "0 8px 28px rgba(34,197,94,0.10), 0 2px 8px rgba(0,0,0,0.06)"
-          : "0 1px 4px rgba(0,0,0,0.06)",
+          ? "0 10px 28px rgba(211,0,72,0.10), 0 2px 8px rgba(20,11,14,0.04)"
+          : "0 1px 4px rgba(20,11,14,0.04)",
         // Scroll-triggered reveal
         opacity: visible ? 1 : 0,
         transform: visible ? "translateY(0)" : "translateY(22px)",
@@ -182,7 +182,7 @@ function ReviewCard({ rec, index, visible }: { rec: Recommendation; index: numbe
             height: "42px",
             minWidth: "42px",
             borderRadius: "50%",
-            background: "linear-gradient(135deg, #bbf7d0, #86efac)",
+            background: "linear-gradient(135deg, #ffd8e6, #ffadc9)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -190,14 +190,14 @@ function ReviewCard({ rec, index, visible }: { rec: Recommendation; index: numbe
             transition: "transform 0.3s cubic-bezier(0.22,1,0.36,1)",
           }}
         >
-          <span style={{ fontSize: "12px", fontWeight: 800, color: "#166534" }}>
+          <span style={{ fontSize: "12px", fontWeight: 800, color: "#8f0031" }}>
             {rec.initials}
           </span>
         </div>
 
         {/* Name + stars */}
         <div style={{ flex: 1, minWidth: 0 }}>
-          <p style={{ fontSize: "14px", fontWeight: 500, color: "#333", margin: "0 0 4px", lineHeight: 1.2 }}>
+          <p style={{ fontSize: "14px", fontWeight: 600, color: "#140b0e", margin: "0 0 4px", lineHeight: 1.2 }}>
             {rec.name}
           </p>
           <div style={{ display: "flex", alignItems: "center", marginTop: "1px" }}>
@@ -208,9 +208,9 @@ function ReviewCard({ rec, index, visible }: { rec: Recommendation; index: numbe
         {/* Role badge */}
         <span style={{
           fontSize: "10px",
-          color: "#6b7280",
-          background: "#f9fafb",
-          border: "1px solid #e5e7eb",
+          color: "#8a767d",
+          background: "#faf7f5",
+          border: "1px solid #eae2df",
           borderRadius: "999px",
           padding: "3px 9px",
           flexShrink: 0,
@@ -222,10 +222,10 @@ function ReviewCard({ rec, index, visible }: { rec: Recommendation; index: numbe
       </div>
 
       {/* Divider */}
-      <div style={{ height: "1px", background: "#f3f4f6" }} />
+      <div style={{ height: "1px", background: "#f2ebed" }} />
 
       {/* Comment */}
-      <p style={{ fontSize: "13.5px", color: "#4b5563", lineHeight: 1.75, margin: 0 }}>
+      <p style={{ fontSize: "13.5px", color: "#4f3f45", lineHeight: 1.75, margin: 0 }}>
         {preview}
         {isLong && (
           <button
@@ -235,7 +235,7 @@ function ReviewCard({ rec, index, visible }: { rec: Recommendation; index: numbe
               border: "none",
               cursor: "pointer",
               fontSize: "12px",
-              color: "#16a34a",
+              color: "#c80042",
               fontWeight: 600,
               padding: "0 0 0 5px",
               textDecoration: "underline",
@@ -254,9 +254,9 @@ function ReviewCard({ rec, index, visible }: { rec: Recommendation; index: numbe
             key={tag}
             style={{
               fontSize: "10px",
-              color: "#16a34a",
-              background: "#f0fdf4",
-              border: "1px solid #bbf7d0",
+              color: "#8f1d44",
+              background: "#fff0f5",
+              border: "1px solid #f4d2de",
               borderRadius: "999px",
               padding: "3px 9px",
               fontWeight: 500,
@@ -305,9 +305,9 @@ function ReviewList() {
               fontSize: "12px",
               letterSpacing: "0.05em",
               textTransform: "uppercase",
-              color: btnHovered ? "#111827" : "#6b7280",
-              background: btnHovered ? "#f9fafb" : "transparent",
-              border: `1px solid ${btnHovered ? "#d1d5db" : "#e5e7eb"}`,
+              color: btnHovered ? "#c80042" : "#5c4b51",
+              background: btnHovered ? "#fff0f5" : "#ffffff",
+              border: `1px solid ${btnHovered ? "#f0b6c9" : "#eae2df"}`,
               borderRadius: "999px",
               padding: "9px 22px",
               cursor: "pointer",
@@ -341,8 +341,8 @@ function SummaryPanel() {
         background: "#fff",
         borderRadius: "18px",
         padding: "24px",
-        border: "1px solid #f0f0f0",
-        boxShadow: "0 1px 4px rgba(0,0,0,0.06)",
+        border: "1px solid #eae2df",
+        boxShadow: "0 1px 4px rgba(20,11,14,0.04)",
         opacity: inView ? 1 : 0,
         transform: inView ? "translateY(0)" : "translateY(24px)",
         transition: "opacity 0.6s cubic-bezier(0.22,1,0.36,1), transform 0.6s cubic-bezier(0.22,1,0.36,1)",
@@ -351,15 +351,15 @@ function SummaryPanel() {
     >
       <h2 style={{
         fontSize: "20px",
-        fontWeight: 800,
-        color: "#333",
+        fontWeight: 700,
+        color: "#140b0e",
         margin: "0 0 2px",
-        fontFamily: "serif",
+        fontFamily: "'Syne', sans-serif",
         letterSpacing: "-0.02em",
       }}>
         Recommendations
       </h2>
-      <p style={{ fontSize: "13px", color: "#9ca3af", margin: "0 0 22px" }}>
+      <p style={{ fontSize: "13px", color: "#8a767d", margin: "0 0 22px" }}>
         {recommendations.length} colleagues
       </p>
 
@@ -367,10 +367,10 @@ function SummaryPanel() {
       <div style={{ display: "flex", alignItems: "center", gap: "18px", marginBottom: "8px" }}>
         <span style={{
           fontSize: "52px",
-          fontWeight: 700,
-          color: "#333",
+          fontWeight: 800,
+          color: "#140b0e",
           lineHeight: 1,
-          fontFamily: "serif",
+          fontFamily: "'Syne', sans-serif",
           opacity: inView ? 1 : 0,
           transform: inView ? "scale(1)" : "scale(0.85)",
           transition: "opacity 0.5s ease 0.2s, transform 0.5s cubic-bezier(0.22,1,0.36,1) 0.2s",
@@ -379,13 +379,13 @@ function SummaryPanel() {
         </span>
         <div>
           <StarRating score={avgScore} size={22} />
-          <p style={{ fontSize: "12px", color: "#9ca3af", margin: "6px 0 0" }}>
+          <p style={{ fontSize: "12px", color: "#8a767d", margin: "6px 0 0" }}>
             Based on {recommendations.length} reviews
           </p>
         </div>
       </div>
 
-      <div style={{ height: "1px", background: "#f3f4f6", margin: "18px 0" }} />
+      <div style={{ height: "1px", background: "#f2ebed", margin: "18px 0" }} />
 
       <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
         {traits.map(t => <TraitBar key={t.label} {...t} animate={inView} />)}
@@ -412,13 +412,13 @@ function SectionHeader() {
         fontSize: "11px",
         letterSpacing: "0.14em",
         textTransform: "uppercase",
-        color: "#9ca3af",
+        color: "#c80042",
         marginBottom: "6px",
-        fontWeight: 500,
+        fontWeight: 600,
       }}>
         What people say
       </p>
-      <div style={{ width: "32px", height: "2px", background: "#22c55e", borderRadius: "2px" }} />
+      <div style={{ width: "32px", height: "2px", background: "#d30048", borderRadius: "2px" }} />
     </div>
   )
 }
@@ -436,7 +436,7 @@ function Recommendations() {
         }
       `}</style>
 
-      <div className="bg-[#f0f2f5] w-full">
+      <div className="bg-[#faf7f5] w-full border-t border-[#eae2df]">
         <div style={{ maxWidth: "56rem", margin: "0 auto", padding: "4rem 1.5rem" }}>
           <SectionHeader />
           <div

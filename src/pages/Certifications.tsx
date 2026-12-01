@@ -84,8 +84,8 @@ function ProgressBar({ done, total }: { done: number; total: number }) {
     <div style={{ marginTop: "4px" }}>
       <div
         style={{
-          height: "2px",
-          background: "#242424",
+          height: "3px",
+          background: "#eadfe3",
           borderRadius: "999px",
           overflow: "hidden",
           width: "100%",
@@ -95,7 +95,7 @@ function ProgressBar({ done, total }: { done: number; total: number }) {
           style={{
             height: "100%",
             width: `${pct}%`,
-            background: "#555",
+            background: "linear-gradient(90deg, #ff1a6c, #c80042)",
             borderRadius: "999px",
             transition: "width 0.8s cubic-bezier(0.22,1,0.36,1)",
           }}
@@ -104,7 +104,7 @@ function ProgressBar({ done, total }: { done: number; total: number }) {
       <p
         style={{
           fontSize: "11px",
-          color: "#444",
+          color: "#8a767d",
           fontFamily: "monospace",
           letterSpacing: "0.05em",
           margin: "5px 0 0",
@@ -124,9 +124,10 @@ function CertCard({ cert }: { cert: Certificate }) {
         alignItems: "center",
         gap: "10px",
         padding: "11px 14px",
-        borderRadius: "8px",
-        border: cert.done ? "1px solid #2a2a2a" : "1px dashed #242424",
-        background: cert.done ? "#1e1e1e" : "transparent",
+        borderRadius: "10px",
+        border: cert.done ? "1px solid #eae2df" : "1px dashed #e2d5da",
+        background: cert.done ? "#ffffff" : "rgba(255,255,255,0.45)",
+        boxShadow: cert.done ? "0 1px 3px rgba(20,11,14,0.03)" : "none",
       }}
     >
       {/* Status icon */}
@@ -139,23 +140,24 @@ function CertCard({ cert }: { cert: Certificate }) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: cert.done ? "#2a2a2a" : "transparent",
-          border: cert.done ? "none" : "1px dashed #333",
+          background: cert.done ? "#fff0f5" : "transparent",
+          border: cert.done ? "1px solid #f5c2d1" : "1px dashed #d6c5cb",
         }}
       >
         {cert.done ? (
           <svg width="9" height="9" viewBox="0 0 10 10" fill="none">
-            <path d="M2 5l2.5 2.5L8 3" stroke="#888" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M2 5l2.5 2.5L8 3" stroke="#d30048" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         ) : (
-          <div style={{ width: "4px", height: "4px", borderRadius: "50%", background: "#333" }} />
+          <div style={{ width: "4px", height: "4px", borderRadius: "50%", background: "#cab7be" }} />
         )}
       </div>
 
       <span
         style={{
           fontSize: "13px",
-          color: cert.done ? "#c8c8c8" : "#3a3a3a",
+          color: cert.done ? "#140b0e" : "#8a767d",
+          fontWeight: cert.done ? 500 : 400,
           lineHeight: 1.45,
         }}
       >
@@ -197,16 +199,17 @@ function ProviderSection({
             height: "40px",
             minWidth: "40px",
             borderRadius: "10px",
-            background: "#1e1e1e",
-            border: "1px solid #2a2a2a",
+            background: "#ffffff",
+            border: "1px solid #eae2df",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
             fontSize: "11px",
-            fontWeight: 600,
-            color: "#555",
+            fontWeight: 700,
+            color: "#c80042",
             letterSpacing: "0.04em",
             flexShrink: 0,
+            boxShadow: "0 2px 8px rgba(20,11,14,0.04)",
           }}
         >
           {provider.initials}
@@ -214,13 +217,13 @@ function ProviderSection({
 
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
-            <p style={{ fontSize: "15px", fontWeight: 500, color: "#e5e5e5", margin: 0 }}>
+            <p style={{ fontSize: "15px", fontWeight: 600, color: "#140b0e", margin: 0 }}>
               {provider.org}
             </p>
           </div>
 
           {provider.meta && (
-            <p style={{ fontSize: "13px", color: "#444", margin: "2px 0 0" }}>
+            <p style={{ fontSize: "13px", color: "#5c4b51", margin: "2px 0 0" }}>
               {provider.meta}
             </p>
           )}
@@ -255,7 +258,8 @@ function ProviderSection({
                   alignItems: "center",
                   gap: "6px",
                   fontSize: "12px",
-                  color: "#444",
+                  color: "#c80042",
+                  fontWeight: 500,
                   background: "transparent",
                   border: "none",
                   padding: "6px 0 0",
@@ -290,7 +294,7 @@ export default function Certifications() {
   const { ref: headingRef, visible: headingVisible } = useScrollReveal(0.1);
 
   return (
-    <div style={{ backgroundColor: "#1a1a1a", width: "100%" }}>
+    <div style={{ backgroundColor: "#faf7f5", width: "100%", borderTop: "1px solid #eae2df" }}>
       <section
         style={{
           maxWidth: "42rem",
@@ -311,11 +315,11 @@ export default function Certifications() {
           <h2
             style={{
               fontSize: "2rem",
-              fontWeight: 400,
-              letterSpacing: "-0.02em",
-              color: "#e5e5e5",
+              fontWeight: 700,
+              letterSpacing: "-0.025em",
+              color: "#140b0e",
               margin: "0 0 8px",
-              fontFamily: "serif",
+              fontFamily: "'Syne', sans-serif",
             }}
           >
             certifications
@@ -323,7 +327,7 @@ export default function Certifications() {
           <p
             style={{
               fontSize: "14px",
-              color: "#555",
+              color: "#5c4b51",
               lineHeight: 1.65,
               margin: 0,
             }}
@@ -338,7 +342,7 @@ export default function Certifications() {
             <React.Fragment key={provider.org}>
               <ProviderSection provider={provider} index={i} />
               {i < providers.length - 1 && (
-                <div style={{ height: "1px", background: "#222", marginTop: "-1.5rem" }} />
+                <div style={{ height: "1px", background: "#eae2df", marginTop: "-1.5rem" }} />
               )}
             </React.Fragment>
           ))}

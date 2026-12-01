@@ -160,11 +160,16 @@ export default function MagazineScene() {
       ringMesh.rotation.z = elapsedTime * 0.12;
       ringMesh.rotation.y = elapsedTime * 0.08 + mouseX * 0.3;
 
-      // Dynamic breathing scale & scroll parallax
-      const scrollOffset = scrollY * 0.0015;
-      const baseY = window.innerWidth < 768 ? 0.45 : -0.15;
-      group.position.y = baseY + Math.sin(elapsedTime * 1.2) * 0.08 - scrollOffset * 1.5;
-      group.rotation.y = mouseX * 0.25 + scrollOffset;
+      // Dynamic breathing scale & scroll depth while pinned behind rising second page
+      const vh = window.innerHeight || 900;
+      const scrollProgress = Math.min(Math.max(scrollY / vh, 0), 1);
+      const isMobile = window.innerWidth < 768;
+      const baseY = isMobile ? 0.45 : -0.15;
+      const baseZ = isMobile ? -2.2 : 0;
+
+      group.position.y = baseY + Math.sin(elapsedTime * 1.2) * 0.08 + scrollProgress * 0.25;
+      group.position.z = baseZ - scrollProgress * 1.4;
+      group.rotation.y = mouseX * 0.25 + scrollProgress * 0.85;
 
       renderer.render(scene, camera);
     };

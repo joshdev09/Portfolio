@@ -52,7 +52,7 @@ function BlurredThumbnail({
       <span style={{
         fontSize: "9px",
         fontFamily: "monospace",
-        color: "#333",
+        color: "#8a767d",
         letterSpacing: "0.1em",
         textTransform: "uppercase",
         textAlign: "center",
@@ -76,7 +76,7 @@ function BlurredThumbnail({
           width: "100%",
           height: "100%",
           objectFit: "cover",
-          filter: `blur(${blurAmount}) brightness(0.3) saturate(1.3)`,
+          filter: `blur(${blurAmount}) brightness(0.78) saturate(1.15)`,
           transform: "scale(1.08)",
           zIndex: 0,
         }}
@@ -134,7 +134,7 @@ function PostCard({
             alignItems: "flex-start",
             gap: "16px",
             padding: "20px 0",
-            borderBottom: "1px solid #222",
+            borderBottom: "1px solid #eae2df",
             background: "transparent",
             cursor: "pointer",
             transition: "border-color 0.2s ease",
@@ -149,8 +149,8 @@ function PostCard({
             width: "72px",
             height: "72px",
             borderRadius: "8px",
-            background: "#161616",
-            border: "1px solid #2a2a2a",
+            background: "#f2ebed",
+            border: "1px solid #eae2df",
             overflow: "hidden",
             position: "relative",
             display: "flex",
@@ -166,13 +166,13 @@ function PostCard({
           </div>
 
           <div style={{ flex: 1, minWidth: 0 }}>
-            <p style={{ fontSize: "10px", fontFamily: "monospace", color: "#444", margin: "0 0 4px", letterSpacing: "0.05em", textTransform: "uppercase" }}>
+            <p style={{ fontSize: "10px", fontFamily: "monospace", color: "#8a767d", margin: "0 0 4px", letterSpacing: "0.05em", textTransform: "uppercase" }}>
               {post.date}
             </p>
             <h3 style={{
               fontSize: "14px",
-              fontWeight: 500,
-              color: hovered ? "#ffffff" : "#e5e5e5",
+              fontWeight: 600,
+              color: hovered ? "#c80042" : "#140b0e",
               margin: "0 0 4px",
               lineHeight: 1.4,
               transition: "color 0.2s ease",
@@ -183,12 +183,12 @@ function PostCard({
             }}>
               {post.title}
             </h3>
-            <p style={{ fontSize: "12px", color: "#555", margin: 0, overflow: "hidden", whiteSpace: "nowrap", textOverflow: "ellipsis" }}>
+            <p style={{ fontSize: "12.5px", color: "#5c4b51", margin: 0, overflow: "hidden", whiteSpace: "nowrap", textOverflow: "ellipsis" }}>
               {post.description}
             </p>
           </div>
 
-          <span style={{ flexShrink: 0, fontSize: "10px", fontFamily: "monospace", color: "#444", paddingTop: "2px" }}>
+          <span style={{ flexShrink: 0, fontSize: "10px", fontFamily: "monospace", color: "#8a767d", paddingTop: "2px" }}>
             {post.readTime} min
           </span>
         </button>
@@ -216,13 +216,13 @@ function PostCard({
           textAlign: "left",
           display: "flex",
           flexDirection: "column",
-          borderRadius: "12px",
-          border: `1px solid ${hovered ? "#3a3a3a" : "#262626"}`,
-          background: hovered ? "#202020" : "#1e1e1e",
+          borderRadius: "14px",
+          border: `1px solid ${hovered ? "#f0b6c9" : "#eae2df"}`,
+          background: "#ffffff",
           overflow: "hidden",
           cursor: "pointer",
           transform: hovered ? "translateY(-3px)" : "translateY(0)",
-          boxShadow: hovered ? "0 8px 32px rgba(0,0,0,0.35)" : "0 1px 4px rgba(0,0,0,0.2)",
+          boxShadow: hovered ? "0 12px 32px rgba(211,0,72,0.10), 0 2px 8px rgba(20,11,14,0.04)" : "0 1px 4px rgba(20,11,14,0.04)",
           transition: "transform 0.25s cubic-bezier(0.22,1,0.36,1), box-shadow 0.25s ease, border-color 0.2s ease, background 0.2s ease",
         }}
       >
@@ -230,8 +230,8 @@ function PostCard({
         <div style={{
           width: "100%",
           aspectRatio: "16/9",
-          background: "#111",
-          borderBottom: "1px solid #262626",
+          background: "#f2ebed",
+          borderBottom: "1px solid #eae2df",
           overflow: "hidden",
           position: "relative",
           display: "flex",
@@ -247,13 +247,13 @@ function PostCard({
         </div>
 
         <div style={{ padding: "16px", display: "flex", flexDirection: "column", gap: "6px", flex: 1 }}>
-          <p style={{ fontSize: "10px", fontFamily: "monospace", color: "#444", margin: 0, letterSpacing: "0.05em", textTransform: "uppercase" }}>
+          <p style={{ fontSize: "10px", fontFamily: "monospace", color: "#8a767d", margin: 0, letterSpacing: "0.05em", textTransform: "uppercase" }}>
             {post.date}
           </p>
           <h3 style={{
             fontSize: "14px",
-            fontWeight: 500,
-            color: hovered ? "#ffffff" : "#e5e5e5",
+            fontWeight: 600,
+            color: hovered ? "#c80042" : "#140b0e",
             margin: 0,
             lineHeight: 1.4,
             transition: "color 0.2s ease",
@@ -265,8 +265,8 @@ function PostCard({
             {post.title}
           </h3>
           <p style={{
-            fontSize: "12px",
-            color: "#555",
+            fontSize: "12.5px",
+            color: "#5c4b51",
             margin: 0,
             lineHeight: 1.6,
             flex: 1,
@@ -278,9 +278,9 @@ function PostCard({
             {post.description}
           </p>
           <div style={{ display: "flex", alignItems: "center", gap: "6px", marginTop: "4px" }}>
-            <span style={{ fontSize: "10px", fontFamily: "monospace", color: "#444" }}>Read</span>
-            <span style={{ color: "#333" }}>·</span>
-            <span style={{ fontSize: "10px", fontFamily: "monospace", color: "#444" }}>{post.readTime} min</span>
+            <span style={{ fontSize: "10px", fontFamily: "monospace", color: "#c80042", fontWeight: 600 }}>Read</span>
+            <span style={{ color: "#d6c5cb" }}>·</span>
+            <span style={{ fontSize: "10px", fontFamily: "monospace", color: "#8a767d" }}>{post.readTime} min</span>
           </div>
         </div>
       </button>
@@ -306,7 +306,7 @@ function Blog() {
   };
 
   return (
-    <div style={{ backgroundColor: "#1a1a1a", width: "100%" }}>
+    <div style={{ backgroundColor: "#faf7f5", width: "100%", borderTop: "1px solid #eae2df" }}>
       <section style={{ maxWidth: "56rem", margin: "0 auto", padding: "4rem 1.5rem" }}>
 
         {/* Heading */}
@@ -321,10 +321,10 @@ function Blog() {
         >
           <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "16px", flexWrap: "wrap" }}>
             <div>
-              <h2 style={{ fontSize: "2rem", fontWeight: 400, letterSpacing: "-0.02em", color: "#e5e5e5", margin: "0 0 8px", fontFamily: "serif" }}>
+              <h2 style={{ fontSize: "2rem", fontWeight: 700, letterSpacing: "-0.025em", color: "#140b0e", margin: "0 0 8px", fontFamily: "'Syne', sans-serif" }}>
                 Articles
               </h2>
-              <p style={{ fontSize: "13px", color: "#555", lineHeight: 1.65, margin: 0 }}>
+              <p style={{ fontSize: "14px", color: "#5c4b51", lineHeight: 1.65, margin: 0 }}>
                 Thoughts, events, projects, AI, and building things.
               </p>
             </div>
@@ -332,7 +332,8 @@ function Blog() {
             {/* View toggle */}
             <div style={{
               display: "flex",
-              border: "1px solid #2a2a2a",
+              background: "#ffffff",
+              border: "1px solid #eae2df",
               borderRadius: "8px",
               overflow: "hidden",
               flexShrink: 0,
@@ -343,10 +344,10 @@ function Blog() {
                   onClick={() => handleViewMode(mode)}
                   style={{
                     padding: "7px 10px",
-                    background: viewMode === mode ? "#242424" : "transparent",
+                    background: viewMode === mode ? "#fff0f5" : "transparent",
                     border: "none",
                     cursor: "pointer",
-                    color: viewMode === mode ? "#e5e5e5" : "#444",
+                    color: viewMode === mode ? "#c80042" : "#8a767d",
                     transition: "background 0.15s ease, color 0.15s ease",
                     display: "flex",
                     alignItems: "center",
@@ -402,9 +403,9 @@ function Blog() {
                 fontSize: "12px",
                 letterSpacing: "0.06em",
                 textTransform: "uppercase",
-                color: btnHovered ? "#e5e5e5" : "#555",
-                background: "transparent",
-                border: `1px solid ${btnHovered ? "#3a3a3a" : "#2a2a2a"}`,
+                color: btnHovered ? "#c80042" : "#5c4b51",
+                background: btnHovered ? "#fff0f5" : "#ffffff",
+                border: `1px solid ${btnHovered ? "#f0b6c9" : "#eae2df"}`,
                 borderRadius: "999px",
                 padding: "8px 20px",
                 cursor: "pointer",

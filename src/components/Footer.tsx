@@ -74,9 +74,9 @@ function SocialLink({
         width: "36px",
         height: "36px",
         borderRadius: "50%",
-        border: `1px solid ${hovered ? "#bbf7d0" : "#e5e7eb"}`,
-        background: hovered ? "#f0fdf4" : "transparent",
-        color: hovered ? "#16a34a" : "#9ca3af",
+        border: `1px solid ${hovered ? "#f5c2d1" : "#e6ddda"}`,
+        background: hovered ? "#fff0f5" : "#ffffff",
+        color: hovered ? "#d30048" : "#8a767d",
         textDecoration: "none",
         transform: inView
           ? hovered ? "translateY(-3px)" : "translateY(0)"
@@ -86,7 +86,7 @@ function SocialLink({
         transitionDuration: "0.2s, 0.2s, 0.2s, 0.2s, 0.5s, 0.5s",
         transitionDelay: `0s, 0s, 0s, 0s, ${delay}ms, ${delay}ms`,
         transitionTimingFunction: "ease, ease, ease, ease, cubic-bezier(0.22,1,0.36,1), cubic-bezier(0.22,1,0.36,1)",
-        boxShadow: hovered ? "0 4px 12px rgba(34,197,94,0.15)" : "none",
+        boxShadow: hovered ? "0 6px 16px rgba(211,0,72,0.14)" : "none",
       }}
     >
       {icon}
@@ -109,8 +109,8 @@ export default function Footer() {
     <footer
       ref={ref}
       style={{
-        borderTop: "1px solid #d0d3d8",
-        background: "#f0f2f5",
+        borderTop: "1px solid #eae2df",
+        background: "#faf7f5",
         padding: "28px 24px",
       }}
     >
@@ -132,7 +132,7 @@ export default function Footer() {
             flexDirection: "row",
             justifyContent: "center",
             alignItems: "center",
-            gap: "4px",
+            gap: "6px",
             opacity: inView ? 1 : 0,
             transform: inView ? "translateY(0)" : "translateY(12px)",
             transition: "opacity 0.55s cubic-bezier(0.22,1,0.36,1), transform 0.55s cubic-bezier(0.22,1,0.36,1)",
@@ -141,10 +141,10 @@ export default function Footer() {
           <span
             style={{
               fontSize: "13px",
-              fontWeight: 600,
-              color: "#9ca3af",
+              fontWeight: 700,
+              color: "#5c4b51",
               letterSpacing: "-0.01em",
-              fontFamily: "Roboto, sans-serif",
+              fontFamily: "'Syne', sans-serif",
             }}
           >
             Joshua Halili
@@ -152,7 +152,7 @@ export default function Footer() {
           <span
             style={{
               fontSize: "10px",
-              color: "#9ca3af",
+              color: "#8a767d",
               letterSpacing: "0.08em",
               textTransform: "uppercase",
               fontWeight: 500,

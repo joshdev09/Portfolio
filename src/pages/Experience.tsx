@@ -128,18 +128,19 @@ function ExperienceCard({
             minWidth: "40px",
             height: "40px",
             borderRadius: "10px",
-            background: "#242424",
-            border: "1px solid #2e2e2e",
+            background: "#ffffff",
+            border: "1px solid #eae2df",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
             fontSize: "11px",
-            fontWeight: 500,
-            color: "#6b6b6b",
+            fontWeight: 700,
+            color: "#c80042",
             letterSpacing: "0.03em",
             alignSelf: "flex-start",
             marginTop: "2px",
             flexShrink: 0,
+            boxShadow: "0 2px 8px rgba(20,11,14,0.04)",
           }}
         >
           {entry.initials}
@@ -147,17 +148,17 @@ function ExperienceCard({
 
         {/* Content */}
         <div style={{ flex: 1, minWidth: 0 }}>
-          <p style={{ fontSize: "15px", fontWeight: 500, color: "#e5e5e5", margin: "0 0 2px" }}>
+          <p style={{ fontSize: "15px", fontWeight: 600, color: "#140b0e", margin: "0 0 2px" }}>
             {entry.org}
           </p>
-          <p style={{ fontSize: "13px", color: "#555", margin: "0 0 16px" }}>
+          <p style={{ fontSize: "13px", color: "#8a767d", margin: "0 0 16px" }}>
             {entry.meta}
           </p>
 
           {/* Timeline rail */}
           <div
             style={{
-              borderLeft: "1px solid #2a2a2a",
+              borderLeft: "1px solid #e6dadf",
               paddingLeft: "20px",
               marginLeft: "3px",
               display: "flex",
@@ -181,13 +182,13 @@ function ExperienceCard({
                     width: "7px",
                     height: "7px",
                     borderRadius: "50%",
-                    backgroundColor: "#1a1a1a",
-                    border: "1.5px solid #444",
+                    backgroundColor: "#faf7f5",
+                    border: "1.5px solid #d30048",
                     display: "block",
                   }}
                 />
 
-                <p style={{ fontSize: "14px", fontWeight: 500, color: "#e5e5e5", margin: "0 0 3px" }}>
+                <p style={{ fontSize: "14px", fontWeight: 600, color: "#140b0e", margin: "0 0 3px" }}>
                   {role.title}
                 </p>
                 <p
@@ -195,14 +196,14 @@ function ExperienceCard({
                     fontSize: "10px",
                     letterSpacing: "0.07em",
                     textTransform: "uppercase",
-                    color: "#555",
+                    color: "#8a767d",
                     fontFamily: "monospace",
                     margin: "0 0 8px",
                   }}
                 >
                   {role.dateRange} · {role.duration}
                 </p>
-                <p style={{ fontSize: "14px", color: "#909090", lineHeight: 1.65, margin: "0 0 10px" }}>
+                <p style={{ fontSize: "14px", color: "#4f3f45", lineHeight: 1.65, margin: "0 0 10px" }}>
                   {role.description}
                 </p>
 
@@ -212,11 +213,12 @@ function ExperienceCard({
                       key={tag}
                       style={{
                         fontSize: "11px",
-                        color: "#555",
-                        background: "rgba(255,255,255,0.03)",
-                        border: "1px solid #2a2a2a",
+                        color: "#8f1d44",
+                        background: "#fff0f5",
+                        border: "1px solid #f4d2de",
                         borderRadius: "4px",
                         padding: "2px 8px",
+                        fontWeight: 500,
                       }}
                     >
                       {tag}
@@ -230,7 +232,7 @@ function ExperienceCard({
       </div>
 
       {showDivider && (
-        <div style={{ height: "1px", background: "#222", marginTop: "2.5rem" }} />
+        <div style={{ height: "1px", background: "#eae2df", marginTop: "2.5rem" }} />
       )}
     </div>
   );
@@ -240,7 +242,7 @@ export default function Experience() {
   const { ref: headingRef, visible: headingVisible } = useScrollReveal(0.1);
 
   return (
-    <div style={{ backgroundColor: "#1a1a1a", width: "100%" }}>
+    <div style={{ backgroundColor: "#faf7f5", width: "100%", borderTop: "1px solid #eae2df" }}>
       <section
         style={{
           maxWidth: "42rem",
@@ -256,19 +258,19 @@ export default function Experience() {
           <h2
             style={{
               fontSize: "2rem",
-              fontWeight: 400,
-              letterSpacing: "-0.02em",
-              color: "#e5e5e5",
+              fontWeight: 700,
+              letterSpacing: "-0.025em",
+              color: "#140b0e",
               margin: "0 0 8px",
-              fontFamily: "serif",
+              fontFamily: "'Syne', sans-serif",
             }}
           >
             experience
           </h2>
           <p
             style={{
-              fontSize: "13px",
-              color: "#555",
+              fontSize: "14px",
+              color: "#5c4b51",
               lineHeight: 1.65,
               maxWidth: "800px",
               margin: "0 0 3rem",

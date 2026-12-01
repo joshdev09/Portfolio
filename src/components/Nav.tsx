@@ -95,16 +95,15 @@ function ContactModal({ open, onClose }: { open: boolean; onClose: () => void })
 
   const inputStyle: React.CSSProperties = {
     width: "100%",
-    background: "#f9fafb",
-    border: "1px solid #e5e7eb",
+    background: "#faf7f5",
+    border: "1px solid #eae2df",
     borderRadius: "10px",
     padding: "10px 14px",
     fontSize: "13px",
-    color: "#1a1a1a",
+    color: "#140b0e",
     outline: "none",
     transition: "border-color 0.2s ease, box-shadow 0.2s ease",
     boxSizing: "border-box",
-    fontFamily: "Inter, sans-serif",
   };
 
   const labelStyle: React.CSSProperties = {
@@ -112,7 +111,7 @@ function ContactModal({ open, onClose }: { open: boolean; onClose: () => void })
     fontWeight: 500,
     letterSpacing: "0.06em",
     textTransform: "uppercase",
-    color: "#9ca3af",
+    color: "#8a767d",
     marginBottom: "6px",
     display: "block",
   };
@@ -193,29 +192,28 @@ function ContactModal({ open, onClose }: { open: boolean; onClose: () => void })
             <div style={{ textAlign: "center", padding: "24px 0 16px" }}>
               <div style={{
                 width: "52px", height: "52px", borderRadius: "50%",
-                background: "rgba(34,197,94,0.15)", border: "1px solid rgba(34,197,94,0.3)",
+                background: "#fff0f5", border: "1px solid #f5c2d1",
                 display: "flex", alignItems: "center", justifyContent: "center",
                 margin: "0 auto 16px",
               }}>
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22c55e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d30048" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M20 6L9 17l-5-5" />
                 </svg>
               </div>
-              <p style={{ fontSize: "16px", fontWeight: 700, color: "#1a1a1a", margin: "0 0 6px" }}>Message sent!</p>
-              <p style={{ fontSize: "13px", color: "#6b7280", margin: "0 0 24px" }}>
+              <p style={{ fontSize: "16px", fontWeight: 700, color: "#140b0e", margin: "0 0 6px" }}>Message sent!</p>
+              <p style={{ fontSize: "13px", color: "#5c4b51", margin: "0 0 24px" }}>
                 I'll get back to you as soon as I can.
               </p>
               <button
                 onClick={onClose}
                 style={{
-                  background: "#f3f4f6",
-                  border: "1px solid #e5e7eb",
+                  background: "#faf7f5",
+                  border: "1px solid #eae2df",
                   borderRadius: "10px",
                   padding: "9px 24px",
                   fontSize: "13px",
-                  color: "#374151",
+                  color: "#140b0e",
                   cursor: "pointer",
-                  fontFamily: "Inter, sans-serif",
                   fontWeight: 500,
                 }}
               >
@@ -226,10 +224,10 @@ function ContactModal({ open, onClose }: { open: boolean; onClose: () => void })
             <>
               {/* ── Header ── */}
               <div style={{ marginBottom: "22px" }}>
-                <p style={{ fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase", color: "#9ca3af", margin: "0 0 4px", fontFamily: "Inter, sans-serif" }}>
+                <p style={{ fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase", color: "#8a767d", margin: "0 0 4px" }}>
                   Get in touch
                 </p>
-                <h2 style={{ fontSize: "22px", fontWeight: 700, color: "#1a1a1a", margin: 0, letterSpacing: "-0.02em", fontFamily: "Roboto, sans-serif" }}>
+                <h2 style={{ fontSize: "22px", fontWeight: 700, color: "#140b0e", margin: 0, letterSpacing: "-0.02em", fontFamily: "'Syne', sans-serif" }}>
                   Let's work together
                 </h2>
               </div>
@@ -252,15 +250,14 @@ function ContactModal({ open, onClose }: { open: boolean; onClose: () => void })
                           borderRadius: "999px",
                           fontSize: "12px",
                           fontWeight: active ? 600 : 400,
-                          fontFamily: "Inter, sans-serif",
                           cursor: "pointer",
                           border: active
-                            ? "1px solid #1a1a1a"
-                            : "1px solid #e5e7eb",
+                            ? "1px solid #d30048"
+                            : "1px solid #eae2df",
                           background: active
-                            ? "#1a1a1a"
-                            : "#f9fafb",
-                          color: active ? "#ffffff" : "#6b7280",
+                            ? "#d30048"
+                            : "#faf7f5",
+                          color: active ? "#ffffff" : "#5c4b51",
                           transition: "all 0.2s ease",
                         }}
                       >
@@ -281,8 +278,8 @@ function ContactModal({ open, onClose }: { open: boolean; onClose: () => void })
                     value={name}
                     onChange={e => setName(e.target.value)}
                     style={inputStyle}
-                    onFocus={e => (e.target.style.borderColor = "#1a1a1a")}
-                    onBlur={e => (e.target.style.borderColor = "#e5e7eb")}
+                    onFocus={e => (e.target.style.borderColor = "#d30048")}
+                    onBlur={e => (e.target.style.borderColor = "#eae2df")}
                   />
                 </div>
                 <div>
@@ -293,8 +290,8 @@ function ContactModal({ open, onClose }: { open: boolean; onClose: () => void })
                     value={email}
                     onChange={e => setEmail(e.target.value)}
                     style={inputStyle}
-                    onFocus={e => (e.target.style.borderColor = "#1a1a1a")}
-                    onBlur={e => (e.target.style.borderColor = "#e5e7eb")}
+                    onFocus={e => (e.target.style.borderColor = "#d30048")}
+                    onBlur={e => (e.target.style.borderColor = "#eae2df")}
                   />
                 </div>
               </div>
@@ -308,8 +305,8 @@ function ContactModal({ open, onClose }: { open: boolean; onClose: () => void })
                   value={subject}
                   onChange={e => setSubject(e.target.value)}
                   style={inputStyle}
-                  onFocus={e => (e.target.style.borderColor = "#1a1a1a")}
-                  onBlur={e => (e.target.style.borderColor = "#e5e7eb")}
+                  onFocus={e => (e.target.style.borderColor = "#d30048")}
+                  onBlur={e => (e.target.style.borderColor = "#eae2df")}
                 />
               </div>
 
@@ -326,8 +323,8 @@ function ContactModal({ open, onClose }: { open: boolean; onClose: () => void })
                     resize: "none",
                     lineHeight: 1.6,
                   }}
-                  onFocus={e => (e.target.style.borderColor = "#1a1a1a")}
-                  onBlur={e => (e.target.style.borderColor = "#e5e7eb")}
+                  onFocus={e => (e.target.style.borderColor = "#d30048")}
+                  onBlur={e => (e.target.style.borderColor = "#eae2df")}
                 />
               </div>
 
@@ -341,14 +338,13 @@ function ContactModal({ open, onClose }: { open: boolean; onClose: () => void })
                   borderRadius: "12px",
                   border: "none",
                   background: (!name.trim() || !email.trim() || !subject.trim() || !details.trim())
-                    ? "#e5e7eb"
-                    : "#1a1a1a",
+                    ? "#eae2df"
+                    : "#d30048",
                   color: (!name.trim() || !email.trim() || !subject.trim() || !details.trim())
-                    ? "#9ca3af"
+                    ? "#8a767d"
                     : "#ffffff",
                   fontSize: "13px",
                   fontWeight: 600,
-                  fontFamily: "Inter, sans-serif",
                   letterSpacing: "0.03em",
                   cursor: (!name.trim() || !email.trim() || !subject.trim() || !details.trim()) ? "not-allowed" : "pointer",
                   display: "flex",
@@ -359,11 +355,11 @@ function ContactModal({ open, onClose }: { open: boolean; onClose: () => void })
                 }}
                 onMouseEnter={e => {
                   const btn = e.currentTarget;
-                  if (!btn.disabled) btn.style.background = "#333333";
+                  if (!btn.disabled) btn.style.background = "#b0003c";
                 }}
                 onMouseLeave={e => {
                   const btn = e.currentTarget;
-                  if (!btn.disabled) btn.style.background = "#1a1a1a";
+                  if (!btn.disabled) btn.style.background = "#d30048";
                 }}
               >
                 {sending ? (
@@ -471,13 +467,13 @@ function Nav() {
         }`}
       >
         <nav className="
-          bg-[#333333]/40 backdrop-blur-md border border-white/10 shadow-lg
+          bg-[#140b0e]/80 backdrop-blur-md border border-white/15 shadow-lg
           mt-4 px-5 py-3 rounded-full w-full max-w-[45rem]
           flex items-center justify-between gap-4
         ">
           <h1
             onClick={scrollToTop}
-            className="text-white font-semibold text-sm shrink-0 cursor-pointer select-none"
+            className="text-white font-bold text-sm shrink-0 cursor-pointer select-none font-syne tracking-tight"
           >
             JHalili
           </h1>
@@ -535,7 +531,7 @@ function Nav() {
           ${menuOpen ? "max-h-80 opacity-100 mt-2" : "max-h-0 opacity-0 mt-0"}
         `}>
           <ul className="
-            bg-[#333333]/40 backdrop-blur-md border border-white/10 shadow-lg
+            bg-[#140b0e]/90 backdrop-blur-md border border-white/15 shadow-lg
             rounded-2xl px-5 py-4 flex flex-col gap-4 text-sm
           ">
             {navLinks.map(({ label, id }) => (
@@ -567,9 +563,9 @@ function Nav() {
           width: "40px",
           height: "40px",
           borderRadius: "50%",
-          background: "rgba(50,50,50,0.6)",
+          background: "rgba(20,11,14,0.82)",
           backdropFilter: "blur(10px)",
-          border: "1px solid rgba(255,255,255,0.1)",
+          border: "1px solid rgba(255,255,255,0.16)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",

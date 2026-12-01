@@ -80,10 +80,10 @@ function StackGroup({
       {/* Category label */}
       <p
         style={{
-          fontSize: "14px",
+          fontSize: "13px",
           letterSpacing: "0.1em",
           textTransform: "uppercase",
-          color: "#444",
+          color: "#8a767d",
           margin: "0 0 12px",
           fontFamily: "monospace",
         }}
@@ -98,13 +98,14 @@ function StackGroup({
             key={item}
             style={{
               fontSize: "13px",
-              color: "#c8c8c8",
-              background: "transparent",
-              border: "1px solid #2a2a2a",
-              borderRadius: "6px",
-              padding: "10px 20px",
+              color: "#140b0e",
+              background: "#ffffff",
+              border: "1px solid #eae2df",
+              borderRadius: "8px",
+              padding: "9px 18px",
               letterSpacing: "0.01em",
               whiteSpace: "nowrap",
+              boxShadow: "0 1px 2px rgba(20,11,14,0.03)",
             }}
           >
             {item}
@@ -119,7 +120,7 @@ export default function Stacks() {
   const { ref: headingRef, visible: headingVisible } = useScrollReveal(0.1);
 
   return (
-    <div style={{ backgroundColor: "#1a1a1a", width: "100%" }}>
+    <div style={{ backgroundColor: "#faf7f5", width: "100%", borderTop: "1px solid #eae2df" }}>
       <section
         style={{
           maxWidth: "42rem",
@@ -140,11 +141,11 @@ export default function Stacks() {
           <h2
             style={{
               fontSize: "2rem",
-              fontWeight: 400,
-              letterSpacing: "-0.02em",
-              color: "#e5e5e5",
+              fontWeight: 700,
+              letterSpacing: "-0.025em",
+              color: "#140b0e",
               margin: "0 0 8px",
-              fontFamily: "serif",
+              fontFamily: "'Syne', sans-serif",
             }}
           >
             tech stack
@@ -152,7 +153,7 @@ export default function Stacks() {
           <p
             style={{
               fontSize: "14px",
-              color: "#555",
+              color: "#5c4b51",
               lineHeight: 1.65,
               margin: 0,
               maxWidth: "700px",

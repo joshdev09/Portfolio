@@ -154,15 +154,15 @@ function ProjectCard({
         style={{
           display: "flex",
           flexDirection: "column",
-          borderRadius: "12px",
-          border: `1px solid ${hovered ? "#3a3a3a" : "#262626"}`,
-          background: hovered ? "#202020" : "#1e1e1e",
+          borderRadius: "14px",
+          border: `1px solid ${hovered ? "#f0b6c9" : "#eae2df"}`,
+          background: "#ffffff",
           textDecoration: "none",
           cursor: "pointer",
           transform: hovered ? "translateY(-3px)" : "translateY(0)",
           boxShadow: hovered
-            ? "0 8px 32px rgba(0,0,0,0.35)"
-            : "0 1px 4px rgba(0,0,0,0.2)",
+            ? "0 12px 32px rgba(211,0,72,0.10), 0 2px 8px rgba(20,11,14,0.04)"
+            : "0 1px 4px rgba(20,11,14,0.04)",
           transition:
             "transform 0.25s cubic-bezier(0.22,1,0.36,1), box-shadow 0.25s ease, border-color 0.2s ease, background 0.2s ease",
           height: "100%",
@@ -178,7 +178,7 @@ function ProjectCard({
             height: "148px",
             flexShrink: 0,
             // gradient placeholder always visible underneath
-            background: `linear-gradient(135deg, ${tint}30 0%, ${tint}12 55%, #252525 100%)`,
+            background: `linear-gradient(135deg, ${tint}24 0%, ${tint}0e 55%, #f5eff1 100%)`,
             overflow: "hidden",
           }}
         >
@@ -216,10 +216,10 @@ function ProjectCard({
               <span
                 style={{
                   fontSize: "2.6rem",
-                  fontWeight: 700,
-                  fontFamily: "serif",
+                  fontWeight: 800,
+                  fontFamily: "'Syne', sans-serif",
                   letterSpacing: "-0.03em",
-                  color: `${tint}55`,
+                  color: `${tint}66`,
                   userSelect: "none",
                 }}
               >
@@ -235,11 +235,8 @@ function ProjectCard({
               bottom: 0,
               left: 0,
               right: 0,
-              height: "48px",
-              background: `linear-gradient(to bottom, transparent, ${
-                hovered ? "#202020" : "#1e1e1e"
-              })`,
-              transition: "background 0.2s ease",
+              height: "44px",
+              background: "linear-gradient(to bottom, transparent, #ffffff)",
               pointerEvents: "none",
             }}
           />
@@ -267,8 +264,8 @@ function ProjectCard({
             <span
               style={{
                 fontSize: "14px",
-                fontWeight: 600,
-                color: hovered ? "#ffffff" : "#e5e5e5",
+                fontWeight: 700,
+                color: hovered ? "#c80042" : "#140b0e",
                 transition: "color 0.2s ease",
                 wordBreak: "break-word",
               }}
@@ -277,14 +274,16 @@ function ProjectCard({
             </span>
             <span
               style={{
-                fontSize: "11px",
-                color: "#6b6b6b",
-                border: "1px solid #2e2e2e",
+                fontSize: "10px",
+                color: "#8f1d44",
+                background: "#fff0f5",
+                border: "1px solid #f4d2de",
                 borderRadius: "999px",
                 padding: "2px 10px",
                 whiteSpace: "nowrap",
                 letterSpacing: "0.04em",
                 flexShrink: 0,
+                fontWeight: 500,
               }}
             >
               Public
@@ -294,8 +293,8 @@ function ProjectCard({
           {/* Description */}
           <p
             style={{
-              fontSize: "12px",
-              color: "#818181",
+              fontSize: "12.5px",
+              color: "#5c4b51",
               lineHeight: 1.65,
               margin: 0,
               flex: 1,
@@ -320,14 +319,14 @@ function ProjectCard({
             <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
               <span
                 style={{
-                  width: "10px",
-                  height: "10px",
+                  width: "9px",
+                  height: "9px",
                   borderRadius: "50%",
                   backgroundColor: project.langColor,
                   flexShrink: 0,
                 }}
               />
-              <span style={{ fontSize: "11px", color: "#6b6b6b" }}>
+              <span style={{ fontSize: "11px", color: "#8a767d" }}>
                 {project.lang}
               </span>
             </div>
@@ -339,12 +338,12 @@ function ProjectCard({
                   height="13"
                   viewBox="0 0 16 16"
                   fill="none"
-                  stroke="#6b6b6b"
+                  stroke="#8a767d"
                   strokeWidth="1.5"
                 >
                   <path d="M8 1.5l1.9 3.8 4.2.6-3 2.9.7 4.2L8 11l-3.8 2 .7-4.2-3-2.9 4.2-.6z" />
                 </svg>
-                <span style={{ fontSize: "11px", color: "#6b6b6b" }}>
+                <span style={{ fontSize: "11px", color: "#8a767d" }}>
                   {project.stars}
                 </span>
               </div>
@@ -354,7 +353,7 @@ function ProjectCard({
               style={{
                 marginLeft: "auto",
                 fontSize: "13px",
-                color: "#555",
+                color: "#d30048",
                 opacity: hovered ? 1 : 0,
                 transform: hovered ? "translateX(0)" : "translateX(-6px)",
                 transition: "opacity 0.2s ease, transform 0.2s ease",
@@ -381,7 +380,7 @@ export default function Projects() {
   const hiddenCount = projects.length - MOBILE_INITIAL;
 
   return (
-    <div style={{ backgroundColor: "#1a1a1a", width: "100%" }}>
+    <div style={{ backgroundColor: "#faf7f5", width: "100%", borderTop: "1px solid #eae2df" }}>
       <section
         style={{ maxWidth: "56rem", margin: "0 auto", padding: "4rem 1.5rem" }}
       >
@@ -398,11 +397,11 @@ export default function Projects() {
           <h2
             style={{
               fontSize: "2rem",
-              fontWeight: 400,
-              letterSpacing: "-0.02em",
-              color: "#e5e5e5",
+              fontWeight: 700,
+              letterSpacing: "-0.025em",
+              color: "#140b0e",
               margin: "0 0 8px",
-              fontFamily: "serif",
+              fontFamily: "'Syne', sans-serif",
             }}
           >
             projects
@@ -410,7 +409,7 @@ export default function Projects() {
           <p
             style={{
               fontSize: "14px",
-              color: "#555",
+              color: "#5c4b51",
               lineHeight: 1.65,
               margin: 0,
             }}
@@ -454,9 +453,9 @@ export default function Projects() {
                 fontSize: "12px",
                 letterSpacing: "0.06em",
                 textTransform: "uppercase",
-                color: btnHovered ? "#e5e5e5" : "#555",
-                background: "transparent",
-                border: `1px solid ${btnHovered ? "#3a3a3a" : "#2a2a2a"}`,
+                color: btnHovered ? "#c80042" : "#5c4b51",
+                background: btnHovered ? "#fff0f5" : "#ffffff",
+                border: `1px solid ${btnHovered ? "#f0b6c9" : "#eae2df"}`,
                 borderRadius: "999px",
                 padding: "8px 20px",
                 cursor: "pointer",

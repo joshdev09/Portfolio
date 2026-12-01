@@ -27,7 +27,7 @@ const Button = () => {
 
 const StyledWrapper = styled.div`
   button {
-    --bg: #2563EB;
+    --bg: #d30048;
     --fg: #ffffff;
     --arrow-stroke: 2px;
     --arrow-width: 10px;
@@ -35,18 +35,19 @@ const StyledWrapper = styled.div`
     position: relative;
     overflow: hidden;
     cursor: pointer;
-    border: 0;
-    border-radius: 10px;
+    border: 1px solid #d30048;
+    border-radius: 999px;
     background: var(--bg);
     color: var(--fg);
-    padding: 0.85em 1.8em;
+    padding: 0.8em 1.75em;
     display: flex;
     align-items: center;
     gap: 0.65em;
-    font-weight: bold;
-    font-size: 1rem;
-    letter-spacing: 0.01em;
-    transition: color 0.45s ease;
+    font-weight: 700;
+    font-size: 0.92rem;
+    letter-spacing: 0.02em;
+    box-shadow: 0 8px 24px rgba(211, 0, 72, 0.22);
+    transition: color 0.45s ease, box-shadow 0.3s ease;
   }
 
   /* Expanding blob */
