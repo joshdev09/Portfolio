@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import MagazineScene from "../components/MagazineScene";
 import NoiseOverlay from "../components/NoiseOverlay";
+import MusicPlayerPill from "../components/MusicPlayerPill";
 
 function useMounted() {
   const [mounted, setMounted] = useState(false);
@@ -15,6 +16,7 @@ export default function LandingPage() {
   const mounted = useMounted();
   const contentRef = useRef<HTMLDivElement>(null);
   const scrimRef = useRef<HTMLDivElement>(null);
+  const playerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let rafId = 0;
@@ -29,6 +31,11 @@ export default function LandingPage() {
         const opacity = 1 - progress * 0.65;
         contentRef.current.style.transform = `translate3d(0, ${translateY}px, 0) scale(${scale})`;
         contentRef.current.style.opacity = `${opacity}`;
+      }
+
+      if (playerRef.current) {
+        playerRef.current.style.opacity = `${Math.max(0, 1 - progress * 1.4)}`;
+        playerRef.current.style.transform = `translate3d(0, ${progress * 18}px, 0)`;
       }
 
       if (scrimRef.current) {
@@ -75,7 +82,7 @@ export default function LandingPage() {
       />
 
       {/* ── HERO MAIN: LEFT ALIGNED MAGAZINE EDITORIAL ── */}
-      <main className="flex-1 flex flex-col justify-center px-6 sm:px-12 lg:px-20 py-20 sm:py-28 relative z-10 pointer-events-auto">
+      <main className="flex-1 flex flex-col justify-center px-6 sm:px-12 lg:px-20 pt-36 pb-16 sm:pt-32 sm:pb-24 lg:py-28 relative z-10 pointer-events-auto">
         <div
           ref={contentRef}
           className="w-full max-w-4xl flex flex-col items-start gap-4 sm:gap-6 text-left will-change-transform"
@@ -117,6 +124,23 @@ export default function LandingPage() {
           </div>
         </div>
       </main>
+
+      {/* ── UPPER-RIGHT SPOTIFY-STYLE TRANSPARENT MUSIC WIDGET ── */}
+      <div
+        ref={playerRef}
+        className="absolute top-[5.5rem] sm:top-[6.25rem] right-5 sm:right-8 z-30 pointer-events-auto will-change-transform"
+      >
+        <div
+          style={{
+            opacity: mounted ? 1 : 0,
+            transform: mounted ? "translateY(0)" : "translateY(-12px)",
+            transition:
+              "opacity 0.7s cubic-bezier(0.22,1,0.36,1) 600ms, transform 0.7s cubic-bezier(0.22,1,0.36,1) 600ms",
+          }}
+        >
+          <MusicPlayerPill />
+        </div>
+      </div>
     </div>
   );
 }

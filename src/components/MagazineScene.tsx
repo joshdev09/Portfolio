@@ -1,6 +1,29 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
+function createSoftCircleTexture(): THREE.CanvasTexture {
+  const size = 64;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+
+  if (ctx) {
+    const center = size / 2;
+    const gradient = ctx.createRadialGradient(center, center, 0, center, center, center);
+    gradient.addColorStop(0, "rgba(255, 255, 255, 1)");
+    gradient.addColorStop(0.35, "rgba(255, 255, 255, 0.85)");
+    gradient.addColorStop(0.7, "rgba(255, 255, 255, 0.2)");
+    gradient.addColorStop(1, "rgba(255, 255, 255, 0)");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, size, size);
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.needsUpdate = true;
+  return texture;
+}
+
 export default function MagazineScene() {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -8,16 +31,17 @@ export default function MagazineScene() {
     const container = containerRef.current;
     if (!container) return;
 
-    // 1. Scene setup
+    // 1. Scene & Camera Setup
     const scene = new THREE.Scene();
 
     const camera = new THREE.PerspectiveCamera(
-      45,
+      46,
       container.clientWidth / container.clientHeight,
       0.1,
       100
     );
-    camera.position.set(0, 0, 7.5);
+    camera.position.set(0, 1.9, 7.6);
+    camera.lookAt(0, -0.4, 0);
 
     const renderer = new THREE.WebGLRenderer({
       alpha: true,
@@ -26,76 +50,87 @@ export default function MagazineScene() {
     });
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.1;
     container.appendChild(renderer.domElement);
 
-    // 2. Sculptural 3D Geometry
-    // We create an elegant, bold 3D curved loop/torus knot resembling the dark sculptural silhouette in the reference
-    const group = new THREE.Group();
-    scene.add(group);
+    // 2. Flowing 3D Wireframe + Particle Wave Grid
+    const waveGroup = new THREE.Group();
+    scene.add(waveGroup);
 
-    // Main dark sculpted form
-    const mainGeometry = new THREE.TorusKnotGeometry(1.65, 0.48, 140, 48, 2, 3);
-    const mainMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0x120309,
-      roughness: 0.28,
-      metalness: 0.2,
-      clearcoat: 0.7,
-      clearcoatRoughness: 0.15,
-      reflectivity: 0.9,
-    });
+    const WIDTH = 20;
+    const HEIGHT = 14;
+    const SEG_X = 68;
+    const SEG_Y = 48;
 
-    const mainMesh = new THREE.Mesh(mainGeometry, mainMaterial);
-    group.add(mainMesh);
+    const waveGeometry = new THREE.PlaneGeometry(WIDTH, HEIGHT, SEG_X, SEG_Y);
+    const posAttr = waveGeometry.attributes.position as THREE.BufferAttribute;
+    const vertexCount = posAttr.count;
 
-    // Secondary subtle floating orbital ring for editorial depth
-    const ringGeometry = new THREE.TorusGeometry(2.8, 0.04, 32, 100);
-    const ringMaterial = new THREE.MeshStandardMaterial({
-      color: 0xff3b75,
-      roughness: 0.3,
-      metalness: 0.7,
+    // Store base XY coordinates so Z waves smoothly without drift
+    const baseCoords = new Float32Array(vertexCount * 2);
+    const colors = new Float32Array(vertexCount * 3);
+    for (let i = 0; i < vertexCount; i++) {
+      baseCoords[i * 2] = posAttr.getX(i);
+      baseCoords[i * 2 + 1] = posAttr.getY(i);
+    }
+
+    waveGeometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+
+    // Subtle dark obsidian veil beneath the wireframe so crests read cleanly over crimson
+    const veilMaterial = new THREE.MeshBasicMaterial({
+      color: 0x160208,
       transparent: true,
-      opacity: 0.35,
+      opacity: 0.34,
+      side: THREE.DoubleSide,
+      depthWrite: false,
     });
-    const ringMesh = new THREE.Mesh(ringGeometry, ringMaterial);
-    ringMesh.rotation.x = Math.PI / 3;
-    group.add(ringMesh);
+    const veilMesh = new THREE.Mesh(waveGeometry, veilMaterial);
+    veilMesh.position.z = -0.04;
+    waveGroup.add(veilMesh);
 
-    // Position group slightly to the right side on desktop, atmospheric backdrop on mobile
-    const updateResponsivePosition = () => {
+    // Minimalist wireframe grid
+    const wireMaterial = new THREE.MeshBasicMaterial({
+      color: 0xff9ec0,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.16,
+      depthWrite: false,
+    });
+    const wireMesh = new THREE.Mesh(waveGeometry, wireMaterial);
+    waveGroup.add(wireMesh);
+
+    // Crisp glowing particle nodes on grid intersections
+    const circleTexture = createSoftCircleTexture();
+    const pointsMaterial = new THREE.PointsMaterial({
+      size: 0.11,
+      map: circleTexture,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.92,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      sizeAttenuation: true,
+    });
+    const pointsMesh = new THREE.Points(waveGeometry, pointsMaterial);
+    waveGroup.add(pointsMesh);
+
+    // Position the wave sweeping across the lower-right & background
+    const updateResponsivePlacement = () => {
       const isMobile = window.innerWidth < 768;
       if (isMobile) {
-        // Position slightly higher and deeper in the background to avoid competing with text
-        group.position.set(0.35, 0.45, -2.2);
-        group.scale.set(0.72, 0.72, 0.72);
+        waveGroup.rotation.set(-Math.PI * 0.37, 0.08, -0.18);
+        waveGroup.position.set(0.2, -1.65, -1.2);
+        waveGroup.scale.set(0.86, 0.86, 0.86);
+        pointsMaterial.size = 0.12;
       } else {
-        group.position.set(1.65, -0.15, 0);
-        group.scale.set(1.15, 1.15, 1.15);
+        waveGroup.rotation.set(-Math.PI * 0.35, 0.14, -0.22);
+        waveGroup.position.set(1.6, -1.35, -0.3);
+        waveGroup.scale.set(1.08, 1.08, 1.08);
+        pointsMaterial.size = 0.105;
       }
     };
-    updateResponsivePosition();
+    updateResponsivePlacement();
 
-    // 3. Cinematic Studio Lighting
-    const ambientLight = new THREE.AmbientLight(0xff2a5e, 1.4);
-    scene.add(ambientLight);
-
-    // Key directional light grazing with magenta tint
-    const keyLight = new THREE.DirectionalLight(0xff4a7d, 3.2);
-    keyLight.position.set(5, 6, 4);
-    scene.add(keyLight);
-
-    // Sharp rim light highlighting edges
-    const rimLight = new THREE.DirectionalLight(0xffffff, 4.0);
-    rimLight.position.set(-5, 4, -4);
-    scene.add(rimLight);
-
-    // Bottom fill light adding deep ruby reflection
-    const bottomLight = new THREE.PointLight(0xa60032, 3.0, 15);
-    bottomLight.position.set(0, -4, 2);
-    scene.add(bottomLight);
-
-    // 4. Smooth Mouse, Touch & Scroll tracking
+    // 3. Smooth Mouse, Touch & Scroll Tracking
     let mouseX = 0;
     let mouseY = 0;
     let targetMouseX = 0;
@@ -103,9 +138,8 @@ export default function MagazineScene() {
     let scrollY = 0;
 
     const handleMouseMove = (e: MouseEvent) => {
-      const { innerWidth, innerHeight } = window;
-      targetMouseX = (e.clientX / innerWidth - 0.5) * 2;
-      targetMouseY = (e.clientY / innerHeight - 0.5) * 2;
+      targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+      targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
     };
 
     const handleTouchMove = (e: TouchEvent) => {
@@ -124,14 +158,11 @@ export default function MagazineScene() {
       if (!container) return;
       const width = container.clientWidth;
       const height = container.clientHeight;
-
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
-
       renderer.setSize(width, height);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-      updateResponsivePosition();
+      updateResponsivePlacement();
     };
 
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
@@ -139,37 +170,79 @@ export default function MagazineScene() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleResize);
 
-    // 5. Animation Loop
+    // Reusable color palette for crests (white/blush) and troughs (deep crimson)
+    const troughColor = new THREE.Color(0x6e0024);
+    const midColor = new THREE.Color(0xff4d88);
+    const crestColor = new THREE.Color(0xffffff);
+    const tempColor = new THREE.Color();
+
+    // 4. Animation Loop
     let animationFrameId: number;
-    let clock = new THREE.Clock();
+    const clock = new THREE.Clock();
 
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
 
-      const elapsedTime = clock.getElapsedTime();
+      mouseX += (targetMouseX - mouseX) * 0.055;
+      mouseY += (targetMouseY - mouseY) * 0.055;
 
-      // Smooth lerp mouse coordinates
-      mouseX += (targetMouseX - mouseX) * 0.05;
-      mouseY += (targetMouseY - mouseY) * 0.05;
+      // Map normalized cursor onto wave plane space for subtle interactive ripples
+      const cursorPlaneX = mouseX * 6.5;
+      const cursorPlaneY = -mouseY * 4.5;
 
-      // Subtle perpetual floating animation
-      mainMesh.rotation.x = elapsedTime * 0.18 + mouseY * 0.4;
-      mainMesh.rotation.y = elapsedTime * 0.22 + mouseX * 0.5;
-      mainMesh.rotation.z = Math.sin(elapsedTime * 0.3) * 0.15;
+      const colorAttr = waveGeometry.attributes.color as THREE.BufferAttribute;
 
-      ringMesh.rotation.z = elapsedTime * 0.12;
-      ringMesh.rotation.y = elapsedTime * 0.08 + mouseX * 0.3;
+      for (let i = 0; i < vertexCount; i++) {
+        const x = baseCoords[i * 2];
+        const y = baseCoords[i * 2 + 1];
 
-      // Dynamic breathing scale & scroll depth while pinned behind rising second page
+        // Flowing editorial multi-layered sine waves
+        const primaryWave = Math.sin(x * 0.42 + t * 0.72) * Math.cos(y * 0.36 + t * 0.52) * 0.72;
+        const secondaryWave = Math.sin((x + y) * 0.28 - t * 0.45) * 0.34;
+        const microSwell = Math.cos(y * 0.65 + t * 0.9) * 0.14;
+
+        // Interactive Gaussian cursor ripple
+        const dx = x - cursorPlaneX;
+        const dy = y - cursorPlaneY;
+        const distSq = dx * dx + dy * dy;
+        const dist = Math.sqrt(distSq);
+        const ripple =
+          Math.exp(-distSq * 0.11) *
+          (0.45 + Math.sin(dist * 1.8 - t * 3.2) * 0.22);
+
+        const z = primaryWave + secondaryWave + microSwell + ripple;
+        posAttr.setZ(i, z);
+
+        // Normalize height roughly into [0, 1] for vertex color gradient
+        const hNorm = Math.min(1, Math.max(0, (z + 0.95) / 2.2));
+        if (hNorm < 0.55) {
+          tempColor.lerpColors(troughColor, midColor, hNorm / 0.55);
+        } else {
+          tempColor.lerpColors(midColor, crestColor, (hNorm - 0.55) / 0.45);
+        }
+
+        // Subtle brightness boost near cursor ripple
+        const cursorGlow = Math.exp(-distSq * 0.14) * 0.35;
+        colorAttr.setXYZ(
+          i,
+          Math.min(1, tempColor.r + cursorGlow),
+          Math.min(1, tempColor.g + cursorGlow * 0.85),
+          Math.min(1, tempColor.b + cursorGlow * 0.95)
+        );
+      }
+
+      posAttr.needsUpdate = true;
+      colorAttr.needsUpdate = true;
+
+      // Gentle camera parallax & scroll depth integration
       const vh = window.innerHeight || 900;
       const scrollProgress = Math.min(Math.max(scrollY / vh, 0), 1);
-      const isMobile = window.innerWidth < 768;
-      const baseY = isMobile ? 0.45 : -0.15;
-      const baseZ = isMobile ? -2.2 : 0;
 
-      group.position.y = baseY + Math.sin(elapsedTime * 1.2) * 0.08 + scrollProgress * 0.25;
-      group.position.z = baseZ - scrollProgress * 1.4;
-      group.rotation.y = mouseX * 0.25 + scrollProgress * 0.85;
+      camera.position.x = mouseX * 0.35;
+      camera.position.y = 1.9 - mouseY * 0.22 + scrollProgress * 0.45;
+      camera.position.z = 7.6 + scrollProgress * 1.4;
+      camera.lookAt(0, -0.45 - scrollProgress * 0.25, 0);
 
       renderer.render(scene, camera);
     };
@@ -188,10 +261,11 @@ export default function MagazineScene() {
         container.removeChild(renderer.domElement);
       }
 
-      mainGeometry.dispose();
-      mainMaterial.dispose();
-      ringGeometry.dispose();
-      ringMaterial.dispose();
+      waveGeometry.dispose();
+      veilMaterial.dispose();
+      wireMaterial.dispose();
+      pointsMaterial.dispose();
+      circleTexture.dispose();
       renderer.dispose();
     };
   }, []);

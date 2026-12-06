@@ -385,8 +385,8 @@ function ContactModal({ open, onClose }: { open: boolean; onClose: () => void })
 
       <style>{`
         @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        input::placeholder, textarea::placeholder { color: #d1d5db; }
-        input:focus, textarea:focus { border-color: #1a1a1a !important; box-shadow: 0 0 0 3px rgba(26,26,26,0.06); }
+        input::placeholder, textarea::placeholder { color: #b5a3a9; }
+        input:focus, textarea:focus { border-color: #d30048 !important; box-shadow: 0 0 0 3px rgba(211,0,72,0.1); }
       `}</style>
     </>
   );
@@ -462,12 +462,12 @@ function Nav() {
       <ContactModal open={modalOpen} onClose={() => setModalOpen(false)} />
 
       <div
-        className={`flex flex-col items-center fixed top-0 w-full z-[100] px-4 transition-transform duration-300 ease-in-out ${
+        className={`flex flex-col items-center fixed top-0 w-full z-[100] px-4 pointer-events-none transition-transform duration-300 ease-in-out ${
           navVisible ? "translate-y-0" : "-translate-y-[120%] md:translate-y-0"
         }`}
       >
         <nav className="
-          bg-[#140b0e]/80 backdrop-blur-md border border-white/15 shadow-lg
+          pointer-events-auto bg-[#140b0e]/80 backdrop-blur-md border border-white/15 shadow-lg
           mt-4 px-5 py-3 rounded-full w-full max-w-[45rem]
           flex items-center justify-between gap-4
         ">
@@ -528,7 +528,7 @@ function Nav() {
         <div className={`
           md:hidden w-full max-w-[45rem] overflow-hidden
           transition-all duration-300 ease-in-out
-          ${menuOpen ? "max-h-80 opacity-100 mt-2" : "max-h-0 opacity-0 mt-0"}
+          ${menuOpen ? "max-h-80 opacity-100 mt-2 pointer-events-auto" : "max-h-0 opacity-0 mt-0 pointer-events-none"}
         `}>
           <ul className="
             bg-[#140b0e]/90 backdrop-blur-md border border-white/15 shadow-lg
